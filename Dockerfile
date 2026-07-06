@@ -22,8 +22,17 @@ COPY requirements.txt .
 
 # Install Python dependencies
 RUN pip install --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt \
-    pip install pandas
+    pip install --no-cache-dir -r requirements.txt 
+
+RUN pip install --no-cache-dir \
+    yfinance==1.4.1 \
+    pandas==2.2.2 \
+    numpy==1.24.0 \
+    scipy==1.10.0 \
+    matplotlib==3.7.0 \
+    pyarrow==12.0.0 \
+    lxml==4.9.0
+
 
 
 # Copy project files
