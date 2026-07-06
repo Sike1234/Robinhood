@@ -11,16 +11,16 @@ import sys
 import argparse
 import os 
 
-# API_KEY="ROBINHOOD_API_KEY_TEST"
-# os.getenv(API_KEY,"/config.secrets.env")
-# API_KEY = os.getenv('ROBINHOOD_API_KEY_TEST')
-# BASE64_PRIVATE_KEY = os.getenv('BASE64_PRIVATE_KEY_TEST')
-# Validate secrets
-# if not API_KEY:
-#     raise RuntimeError("Missing environment variable: ROBINHOOD_API_KEY_TEST")
+API_KEY="ROBINHOOD_API_KEY_TEST"
+os.getenv(API_KEY,"/config.secrets.env")
+API_KEY = os.getenv('ROBINHOOD_API_KEY_TEST')
+BASE64_PRIVATE_KEY = os.getenv('BASE64_PRIVATE_KEY_TEST')
 
-# if not BASE64_PRIVATE_KEY:
-#    raise RuntimeError("Missing environment variable: BASE64_PRIVATE_KEY_TEST")
+# Validate secrets
+if not API_KEY:
+    raise RuntimeError("Missing environment variable: ROBINHOOD_API_KEY_TEST")
+if not BASE64_PRIVATE_KEY:
+    raise RuntimeError("Missing environment variable: BASE64_PRIVATE_KEY_TEST")
 
 
 def main():
