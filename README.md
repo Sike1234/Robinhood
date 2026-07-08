@@ -1,5 +1,36 @@
 
-# Robinhood
+# The Robinhood Project
+
+
+##  Build a Python stock screener that finds stocks forming the first three strokes of a capital "W" (a forming double bottom): an initial decline, a bounce up, and a second decline that brings price back near the first low.
+
+
+##  Data & universe
+	Pull ~2 years of daily OHLCV bars from Yahoo Finance (yfinance), cached locally (parquet/CSV) so re-runs are fast.
+	Filter the universe to stocks with market cap ≥ $300mm and 60-day average volume ≥ 500k shares.
+
+##  Pattern detection (the core)
+	For each ticker, try several trailing windows (e.g. 40/55/75/100/130 bars). Within each window, split the closing prices into 3 legs at two interior pivots (first bottom, bounce peak), searching local minima/maxima as pivot candidates (neighborhood order ~3). Require each leg ≥ 5 bars.
+
+	Fit an independent linear regression to each leg. Compute per-leg slope (%/bar), R², and residual standard deviation as a % of price.
+
+	Hard requirement: leg slopes must be negative / positive / negative (down, up, down). Reject any other sign combination outright.
+
+	Compute a continuous 0–1 shape_score from weighted components: directional slope conviction (~0.26), straightness/R² (~0.26), leg balance/symmetry (~0.15), nearness of current price to the first low (~0.13), bounce amplitude vs. leg-1 drop (~0.12), and depth of the first drop (~0.08). Keep the best-scoring decomposition per ticker across all windows.
+
+##  Quality + relaxation
+    Add an independent quality gate: reject if any leg's residual std exceeds a tunable % of price (default 4%, adjustable 0.5%–12%).
+    Define ~6 ordered "relaxation levels" from strict to very loose, each a set of hard gates (min mean R², min weakest-leg R², min |slope| per leg, max nearness to the low, min bounce retrace, min leg-1 drop %, min leg-length balance). Start strict; if fewer than ~10 stocks pass, drop to the next looser level and retry. Relaxation loosens magnitudes only — never the down/up/down shape.
+
+##  Output & GUI
+    Rank passing stocks by shape_score, export results to CSV.
+    Plot each match: the price series with the 3 fitted regression lines, a ±2σ channel band, and the detected pivots dated on the x-axis.
+    Provide a simple GUI (Tkinter) with a slider for the residual-tolerance gate and a button to run the screen / regenerate charts.
+    Keep all tunable parameters in a single config.py (paths, filters, windows, weights, relaxation levels) and put the detection math in its own module.
+
+
+##  Extras
+
 Python script that could place an order to buy if morning and after-noon tasks to record price have completed.
 Save API Token in .secets to connect
 

@@ -3,7 +3,7 @@
 
 ##  Supported Versions
 
-    ##  ROBINHOOD STOCK TICKER AI FILTER
+    ###  ROBINHOOD STOCK TICKER AI FILTER
     Initial versions of this Claude AI subset for an abstract data type (ADT) which  may include 
         Strings
         Ints
@@ -18,7 +18,7 @@
         |   < 1.0       |   :x: --------------- |
 
 
-    ##  ROBINHOOD BUY SELL CRYPTO AND STOCK TICKERS
+    ###  ROBINHOOD BUY SELL CRYPTO AND STOCK TICKERS
     Initial versions of this Claude AI subset for an abstract data type (ADT) which  may include 
         Strings
         Ints
